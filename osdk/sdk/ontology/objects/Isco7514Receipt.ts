@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PreservationCrew } from './PreservationCrew.js';
-import type { SupplyOrder } from './SupplyOrder.js';
+import type { Isco7514SchemeEntry } from './Isco7514SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PreservationShop {
+export namespace Isco7514Receipt {
   export type PropertyKeys =
-    | 'capacityPerDay'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastInspection'
-    | 'regionCode'
-    | 'shopId'
-    | 'shopName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly crewMembers: PreservationCrew.ObjectSet;
-    readonly incomingOrders: SupplyOrder.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco7514SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapacityPerDay'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacityPerDay: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,33 +70,39 @@ export namespace PreservationShop {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspection'
+     *   display name: 'ReceiptId'
      */
-    readonly lastInspection: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RegionCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly regionCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShopId'
+     *   display name: 'RootCid'
      */
-    readonly shopId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShopName'
+     *   display name: 'SchemeEntryId'
      */
-    readonly shopName: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace PreservationShop {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PreservationShop, PreservationShop.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7514Receipt, Isco7514Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PreservationShop.Props = keyof PreservationShop.Props,
-  > = $Osdk.Instance<PreservationShop, OPTIONS, K>;
+    K extends keyof Isco7514Receipt.Props = keyof Isco7514Receipt.Props,
+  > = $Osdk.Instance<Isco7514Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PreservationShop.Props = keyof PreservationShop.Props,
+    K extends keyof Isco7514Receipt.Props = keyof Isco7514Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PreservationShop extends $ObjectTypeDefinition {
+export interface Isco7514Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PreservationShop';
-  primaryKeyApiName: 'shopId';
+  apiName: 'Isco7514Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PreservationShop.ObjectSet;
-    props: PreservationShop.Props;
-    linksType: PreservationShop.Links;
-    strictProps: PreservationShop.StrictProps;
-    requiredProps: 'shopId';
-    apiName: 'PreservationShop';
-    description: 'A physical preservation-shop facility where fruit and vegetable processing occurs.';
-    displayName: 'Preservation Shop';
+    objectSet: Isco7514Receipt.ObjectSet;
+    props: Isco7514Receipt.Props;
+    linksType: Isco7514Receipt.Links;
+    strictProps: Isco7514Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco7514Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-7514.';
+    displayName: 'ISCO-7514 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface PreservationShop extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      crewMembers: $ObjectMetadata.Link<PreservationCrew, true>;
-      incomingOrders: $ObjectMetadata.Link<SupplyOrder, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco7514SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'shopId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CapacityPerDay'
+       *   display name: 'CanonicalTargetId'
        */
-      capacityPerDay: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +205,39 @@ export interface PreservationShop extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspection'
+       *   display name: 'ReceiptId'
        */
-      lastInspection: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegionCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      regionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShopId'
+       *   display name: 'RootCid'
        */
-      shopId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShopName'
+       *   display name: 'SchemeEntryId'
        */
-      shopName: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface PreservationShop extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PreservationShop';
+    rid: 'ri.Isco7514Receipt';
     status: 'ACTIVE';
-    titleProperty: 'shopId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PreservationShop = {
+export const Isco7514Receipt = {
   type: 'object',
-  apiName: 'PreservationShop',
+  apiName: 'Isco7514Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'shopId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PreservationShop',
+    rid: 'ri.Isco7514Receipt',
   },
-} satisfies PreservationShop & { internalDoNotUseMetadata: { rid: string } } as PreservationShop;
+} satisfies Isco7514Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco7514Receipt;
